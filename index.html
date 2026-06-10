@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veld &amp; Rose — concept &amp; playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0C120E;
+    --ink-2:#0E150F;
+    --panel:#16211A;
+    --panel-2:#1C291F;
+    --line:rgba(236,230,216,.12);
+    --line-soft:rgba(236,230,216,.07);
+    --bone:#ECE6D8;
+    --bone-dim:#B6C0B5;
+    --sage:#84988B;
+    --jade:#5FD39B;
+    --jade-deep:#2E9E6E;
+    --gold:#D8B25E;
+    --rose:#E58CA3;
+    --rose-deep:#B65E78;
+    --wa:#25D366;
+    --wa-bg:#0B141A;
+    --wa-in:#1F2C34;
+    --wa-out:#0A5C49;
+    --amber:#E8A14B;
+    --red:#E8696B;
+    --display:'Fraunces',Georgia,'Times New Roman',serif;
+    --body:'Hanken Grotesk',system-ui,-apple-system,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink);
+    color:var(--bone);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--rose);color:var(--ink)}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  :focus-visible{outline:2px solid var(--jade);outline-offset:3px;border-radius:4px}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    display:flex;align-items:center;gap:18px;
+    padding:14px clamp(16px,4vw,46px);
+    background:rgba(12,18,14,.82);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+    flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:11px;margin-right:auto}
+  .brand .mark{width:34px;height:34px;flex:none}
+  .brand .name{font-family:var(--display);font-weight:600;font-size:19px;letter-spacing:.04em}
+  .brand .name em{font-style:italic;color:var(--rose);font-weight:500}
+  .scenes{display:flex;gap:4px;flex-wrap:wrap}
+  .tab{
+    font-size:12.5px;letter-spacing:.02em;color:var(--bone-dim);
+    padding:8px 13px;border-radius:999px;border:1px solid transparent;
+    display:flex;align-items:center;gap:7px;transition:.22s;
+  }
+  .tab .n{font-family:var(--mono);font-size:10px;color:var(--sage)}
+  .tab:hover{color:var(--bone);background:var(--line-soft)}
+  .tab.on{color:var(--ink);background:var(--jade);font-weight:600}
+  .tab.on .n{color:rgba(12,18,14,.6)}
+
+  /* ---------- SCENES ---------- */
+  .scene{display:none;animation:rise .55s cubic-bezier(.2,.7,.2,1)}
+  .scene.on{display:block}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,46px)}
+  .eyebrow{
+    font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--rose);display:inline-flex;align-items:center;gap:9px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--rose);display:inline-block}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;padding:clamp(64px,11vw,140px) 0 clamp(50px,7vw,90px);overflow:hidden}
+  .hero .glow{
+    position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(60% 50% at 78% 12%,rgba(95,211,155,.16),transparent 70%),
+      radial-gradient(50% 45% at 12% 86%,rgba(229,140,163,.13),transparent 72%);
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .hero h1{
+    font-family:var(--display);font-weight:500;line-height:1.02;letter-spacing:-.02em;
+    font-size:clamp(42px,8vw,92px);margin:22px 0 0;max-width:14ch;
+  }
+  .hero h1 em{font-style:italic;color:var(--rose)}
+  .hero .lede{
+    margin-top:26px;max-width:52ch;font-size:clamp(16px,2.1vw,19px);color:var(--bone-dim);font-weight:300;
+  }
+  .hero .lede b{color:var(--bone);font-weight:500}
+  .cta-row{display:flex;gap:13px;margin-top:34px;flex-wrap:wrap;align-items:center}
+  .btn{
+    padding:13px 22px;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:.01em;
+    display:inline-flex;align-items:center;gap:9px;transition:.2s;border:1px solid transparent;
+  }
+  .btn-primary{background:var(--jade);color:var(--ink)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px -12px var(--jade)}
+  .btn-ghost{border-color:var(--line);color:var(--bone)}
+  .btn-ghost:hover{border-color:var(--jade);color:var(--jade)}
+  .wa-ribbon{
+    display:inline-flex;align-items:center;gap:9px;margin-top:30px;
+    font-size:13px;color:var(--bone-dim);
+  }
+  .wa-dot{width:9px;height:9px;border-radius:50%;background:var(--wa);box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 9px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+  .hero-meta{
+    display:flex;gap:clamp(20px,4vw,46px);margin-top:54px;flex-wrap:wrap;
+    border-top:1px solid var(--line);padding-top:26px;
+  }
+  .hm{display:flex;flex-direction:column;gap:3px}
+  .hm .k{font-family:var(--display);font-size:clamp(24px,4vw,34px);font-weight:500;color:var(--gold)}
+  .hm .v{font-size:12px;color:var(--sage);letter-spacing:.04em;text-transform:uppercase;font-family:var(--mono)}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .sec-head{padding:clamp(46px,7vw,80px) 0 0}
+  .sec-head h2{font-family:var(--display);font-weight:500;font-size:clamp(28px,4.6vw,46px);letter-spacing:-.015em;margin-top:14px;line-height:1.06}
+  .sec-head h2 em{font-style:italic;color:var(--rose)}
+  .sec-head p{max-width:58ch;color:var(--bone-dim);margin-top:14px;font-weight:300;font-size:16px}
+
+  /* ---------- STOREFRONT ---------- */
+  .filters{display:flex;gap:8px;margin:30px 0 26px;flex-wrap:wrap}
+  .chip{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;
+    padding:7px 14px;border-radius:999px;border:1px solid var(--line);color:var(--bone-dim);transition:.2s;
+  }
+  .chip:hover{border-color:var(--jade);color:var(--bone)}
+  .chip.on{background:var(--bone);color:var(--ink);border-color:var(--bone);font-weight:600}
+  .garden{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;padding-bottom:30px}
+  .card{
+    background:linear-gradient(170deg,var(--panel),var(--ink-2));
+    border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    display:flex;flex-direction:column;transition:.28s;position:relative;
+  }
+  .card:hover{transform:translateY(-5px);border-color:rgba(95,211,155,.4);box-shadow:0 22px 48px -26px rgba(0,0,0,.9)}
+  .specimen{height:148px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .specimen svg{width:104px;height:104px;opacity:.92;transition:.5s}
+  .card:hover .specimen svg{transform:rotate(-6deg) scale(1.06)}
+  .specimen::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 80% at 50% 30%,transparent,rgba(12,18,14,.55))}
+  .card-body{padding:16px 17px 18px;display:flex;flex-direction:column;gap:9px;flex:1}
+  .lineage{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage)}
+  .pname{font-family:var(--display);font-size:20px;font-weight:500;line-height:1.05}
+  .desc{font-size:13px;color:var(--bone-dim);font-weight:300;flex:1}
+  .potency{display:inline-flex;align-self:flex-start;gap:6px;font-family:var(--mono);font-size:10.5px;color:var(--jade);border:1px solid rgba(95,211,155,.3);border-radius:6px;padding:3px 8px}
+  .price-row{display:flex;align-items:baseline;justify-content:space-between;margin-top:4px;padding-top:12px;border-top:1px solid var(--line-soft)}
+  .price{font-family:var(--display);font-size:20px;color:var(--gold);font-weight:600}
+  .price small{font-family:var(--body);font-size:11px;color:var(--sage);font-weight:400}
+  .reserve{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--wa)}
+  .reserve svg{width:15px;height:15px}
+  .card:hover .reserve{color:var(--bone)}
+
+  /* ---------- WHATSAPP SCENE ---------- */
+  .wa-layout{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:clamp(26px,5vw,60px);align-items:start;padding:34px 0 20px}
+  @media(max-width:820px){.wa-layout{grid-template-columns:1fr}}
+  .phone{
+    background:#000;border-radius:42px;padding:11px;border:1px solid #2a3a30;
+    box-shadow:0 40px 80px -40px rgba(0,0,0,.9), inset 0 0 0 2px rgba(255,255,255,.04);
+    max-width:340px;margin:0 auto;position:sticky;top:88px;
+  }
+  .screen{background:var(--wa-bg);border-radius:33px;overflow:hidden;height:620px;display:flex;flex-direction:column;position:relative}
+  .wa-head{display:flex;align-items:center;gap:11px;padding:13px 15px;background:#1F2C34;border-bottom:1px solid rgba(0,0,0,.3)}
+  .wa-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--jade-deep),var(--rose-deep));display:flex;align-items:center;justify-content:center;flex:none}
+  .wa-av svg{width:21px;height:21px}
+  .wa-meta{display:flex;flex-direction:column;line-height:1.25}
+  .wa-meta .t{font-weight:600;font-size:14px;color:#E9EDEF}
+  .wa-meta .s{font-size:11px;color:var(--jade)}
+  .wa-body{
+    flex:1;overflow-y:auto;padding:16px 13px 8px;display:flex;flex-direction:column;gap:8px;
+    background-image:radial-gradient(rgba(255,255,255,.025) 1px,transparent 1px);background-size:22px 22px;
+  }
+  .wa-body::-webkit-scrollbar{width:0}
+  .bubble{max-width:80%;padding:8px 11px;border-radius:9px;font-size:13.3px;line-height:1.42;position:relative;animation:pop .3s ease both;color:#E9EDEF}
+  @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+  .bubble .tm{display:block;font-size:9.5px;color:rgba(233,237,239,.45);text-align:right;margin-top:3px;font-family:var(--mono)}
+  .b-in{align-self:flex-start;background:var(--wa-in);border-top-left-radius:2px}
+  .b-out{align-self:flex-end;background:var(--wa-out);border-top-right-radius:2px}
+  .b-out .tm{color:rgba(233,237,239,.55)}
+  .b-out .tick{color:#53BDEB}
+  .typing{align-self:flex-start;background:var(--wa-in);padding:11px 14px;border-radius:9px;border-top-left-radius:2px;display:flex;gap:4px}
+  .typing span{width:7px;height:7px;border-radius:50%;background:rgba(233,237,239,.5);animation:blink 1.3s infinite}
+  .typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+  .qr{display:flex;gap:7px;flex-wrap:wrap;padding:6px 13px 14px;animation:pop .3s both}
+  .qr button{font-size:12px;color:var(--wa);border:1px solid rgba(37,211,102,.5);background:rgba(37,211,102,.07);padding:7px 13px;border-radius:999px;transition:.18s}
+  .qr button:hover{background:var(--wa);color:#08130c}
+  .wa-foot{padding:9px 12px;background:#1F2C34;display:flex;align-items:center;gap:9px}
+  .wa-foot .inp{flex:1;background:#2A3942;border-radius:999px;padding:9px 14px;font-size:12.5px;color:var(--sage)}
+  .wa-replay{display:flex;justify-content:center;margin-top:16px}
+  .wa-replay button{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--bone-dim);border:1px solid var(--line);padding:8px 16px;border-radius:999px;transition:.2s}
+  .wa-replay button:hover{border-color:var(--jade);color:var(--jade)}
+
+  .annot{display:flex;flex-direction:column;gap:14px}
+  .ann{
+    border:1px solid var(--line);border-left:2px solid var(--rose);border-radius:0 12px 12px 0;
+    padding:16px 18px;background:var(--ink-2);opacity:.35;transform:translateX(-6px);transition:.5s;
+  }
+  .ann.lit{opacity:1;transform:none;border-left-color:var(--jade)}
+  .ann h4{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--jade);margin-bottom:6px}
+  .ann.lit h4{color:var(--jade)}
+  .ann p{font-size:13.5px;color:var(--bone-dim);font-weight:300}
+  .ann p b{color:var(--bone);font-weight:500}
+
+  /* ---------- DEPOT STACK ---------- */
+  .stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:30px;padding-bottom:20px}
+  .stack-card{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--panel)}
+  .stack-card .num{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em}
+  .stack-card h4{font-family:var(--display);font-size:18px;font-weight:500;margin:8px 0 6px}
+  .stack-card p{font-size:13px;color:var(--bone-dim);font-weight:300}
+  .stack-card .tools{margin-top:11px;display:flex;flex-wrap:wrap;gap:6px}
+  .pill{font-family:var(--mono);font-size:10px;color:var(--jade);border:1px solid rgba(95,211,155,.25);border-radius:5px;padding:3px 7px}
+
+  /* ---------- BACK OFFICE ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:13px;margin:32px 0 26px}
+  .kpi{border:1px solid var(--line);border-radius:14px;padding:18px;background:linear-gradient(165deg,var(--panel),var(--ink-2))}
+  .kpi .label{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--sage)}
+  .kpi .val{font-family:var(--display);font-size:clamp(24px,3.4vw,32px);font-weight:600;margin-top:8px;line-height:1}
+  .kpi .val.jade{color:var(--jade)}.kpi .val.gold{color:var(--gold)}.kpi .val.amber{color:var(--amber)}
+  .kpi .sub{font-size:11.5px;color:var(--bone-dim);margin-top:6px}
+
+  .table-wrap{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+  .table-scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:760px}
+  thead th{
+    font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--sage);
+    text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);font-weight:500;white-space:nowrap;
+  }
+  thead th.r,td.r{text-align:right}
+  tbody td{padding:12px 14px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr{transition:.15s}
+  tbody tr:hover{background:rgba(95,211,155,.04)}
+  .sku{font-family:var(--mono);font-size:11px;color:var(--sage)}
+  .prod{font-weight:600;color:var(--bone)}
+  .cat-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;padding:2px 7px;border-radius:5px;text-transform:uppercase}
+  .cat-Sativa{color:var(--jade);background:rgba(95,211,155,.1)}
+  .cat-Indica{color:var(--rose);background:rgba(229,140,163,.1)}
+  .cat-Hybrid{color:var(--gold);background:rgba(216,178,94,.12)}
+  .cat-Concentrate{color:var(--amber);background:rgba(232,161,75,.12)}
+  .cat-Pre-Roll{color:#B7D27E;background:rgba(183,210,126,.1)}
+  .cat-Edible{color:#ECA98C;background:rgba(236,169,140,.12)}
+  .cat-CBD{color:#7FB2E8;background:rgba(127,178,232,.1)}
+  .cat-Seeds{color:#C0A8E8;background:rgba(192,168,232,.1)}
+  .cat-Accessory{color:var(--bone-dim);background:rgba(182,192,181,.08)}
+  .mono{font-family:var(--mono)}
+  .gold{color:var(--gold)}
+  .stockbar{display:flex;align-items:center;gap:9px}
+  .stockbar .bar{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden;min-width:54px}
+  .stockbar .fill{height:100%;width:0;border-radius:3px;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+  .stat{font-family:var(--mono);font-size:10px;letter-spacing:.05em;padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .stat.ok{color:var(--jade);background:rgba(95,211,155,.1)}
+  .stat.low{color:var(--amber);background:rgba(232,161,75,.12)}
+  .stat.re{color:var(--red);background:rgba(232,105,107,.12)}
+
+  .pricing-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-top:24px;padding-bottom:24px}
+  @media(max-width:760px){.pricing-grid{grid-template-columns:1fr}}
+  .panel{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--panel)}
+  .panel h3{font-family:var(--display);font-size:20px;font-weight:500;margin-bottom:4px}
+  .panel .ph{font-size:13px;color:var(--bone-dim);font-weight:300;margin-bottom:18px}
+  .tier{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line-soft)}
+  .tier:last-child{border:none}
+  .tier .tl{display:flex;flex-direction:column}
+  .tier .tl .nm{font-weight:600;font-size:14px}
+  .tier .tl .ds{font-size:11.5px;color:var(--sage)}
+  .tier .tp{font-family:var(--display);font-size:22px;color:var(--gold);font-weight:600}
+  .builder{display:flex;flex-direction:column;gap:14px}
+  .brow{display:flex;align-items:center;justify-content:space-between;font-size:13.5px}
+  .brow .bl{color:var(--bone-dim)}
+  .brow .bv{font-family:var(--mono);font-weight:600}
+  .brow.tot{border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
+  .brow.tot .bl{color:var(--bone);font-weight:600}
+  .brow.tot .bv{color:var(--jade);font-size:18px}
+  .marginbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}
+  .marginbar .mf{height:100%;background:linear-gradient(90deg,var(--jade-deep),var(--jade));width:62%}
+
+  /* ---------- ANALYTICS ---------- */
+  .analytics{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:24px}
+  @media(max-width:780px){.analytics{grid-template-columns:1fr}}
+  .chartcard{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--panel)}
+  .ch-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:20px}
+  .ch-h h3{font-family:var(--display);font-size:19px;font-weight:500}
+  .ch-h .sub{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--sage);text-transform:uppercase}
+  .vbars{display:flex;align-items:flex-end;gap:clamp(6px,1.4vw,12px);height:168px}
+  .vbar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:7px}
+  .vbar .col{width:100%;max-width:34px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--jade),var(--jade-deep));height:3px;transition:height 1s cubic-bezier(.2,.7,.2,1)}
+  .vbar:last-child .col{background:linear-gradient(180deg,var(--rose),var(--rose-deep))}
+  .vbar .amt{font-family:var(--mono);font-size:9.5px;color:var(--bone-dim)}
+  .vbar .lab{font-family:var(--mono);font-size:9.5px;color:var(--sage)}
+  .hbars{display:flex;flex-direction:column;gap:14px}
+  .hbar .top{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-bottom:6px;gap:10px}
+  .hbar .nm{font-weight:600}
+  .hbar .nm small{font-family:var(--mono);font-size:10px;color:var(--sage);font-weight:400;margin-left:6px}
+  .hbar .vv{font-family:var(--mono);color:var(--gold);white-space:nowrap}
+  .hbar .track{height:9px;background:var(--line);border-radius:5px;overflow:hidden}
+  .hbar .fillh{height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,var(--rose-deep),var(--rose));transition:width 1s cubic-bezier(.2,.7,.2,1)}
+  .mixcard{margin-top:18px}
+  .mixgrid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  @media(max-width:680px){.mixgrid{grid-template-columns:1fr;gap:24px}}
+  .segbar{display:flex;height:20px;border-radius:7px;overflow:hidden;margin:6px 0 16px;background:var(--line)}
+  .segbar div{height:100%;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+  .seglegend{display:flex;flex-wrap:wrap;gap:7px 16px}
+  .lg{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--bone-dim)}
+  .lg .dot{width:10px;height:10px;border-radius:3px;flex:none}
+  .lg .pc{font-family:var(--mono);color:var(--sage);margin-left:auto}
+  .split{display:flex;height:50px;border-radius:11px;overflow:hidden}
+  .split .sp{display:flex;flex-direction:column;justify-content:center;padding:0 16px;color:var(--ink);font-weight:700;font-size:13px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+  .split .sp small{display:block;font-weight:500;font-size:10px;opacity:.7}
+  .ministats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+  .mstat{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .mstat .l{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--sage)}
+  .mstat .v{font-family:var(--display);font-size:22px;font-weight:600;margin-top:5px}
+  @media(max-width:520px){.ministats{grid-template-columns:1fr}}
+
+  /* ---------- STRATEGY ---------- */
+  .legal-band{
+    border:1px solid rgba(232,161,75,.32);background:rgba(232,161,75,.06);border-radius:16px;
+    padding:22px 24px;margin:32px 0;display:flex;gap:16px;align-items:flex-start;
+  }
+  .legal-band svg{width:26px;height:26px;flex:none;color:var(--amber);margin-top:2px}
+  .legal-band h3{font-family:var(--display);font-size:19px;font-weight:500;margin-bottom:7px}
+  .legal-band p{font-size:14px;color:var(--bone-dim);font-weight:300}
+  .legal-band p b{color:var(--bone);font-weight:500}
+
+  .lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:22px 0}
+  .lane{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--panel);position:relative;overflow:hidden}
+  .lane .badge{font-family:var(--mono);font-size:10px;letter-spacing:.06em;padding:3px 9px;border-radius:999px;display:inline-block}
+  .lane .badge.green{color:var(--jade);background:rgba(95,211,155,.12)}
+  .lane .badge.amber{color:var(--amber);background:rgba(232,161,75,.12)}
+  .lane h4{font-family:var(--display);font-size:18px;font-weight:500;margin:11px 0 7px}
+  .lane p{font-size:13px;color:var(--bone-dim);font-weight:300}
+
+  .road{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;margin:24px 0 8px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .phase{padding:22px;border-right:1px solid var(--line)}
+  .phase:last-child{border-right:none}
+  @media(max-width:720px){.phase{border-right:none;border-bottom:1px solid var(--line)}.phase:last-child{border-bottom:none}}
+  .phase .pn{font-family:var(--mono);font-size:11px;color:var(--rose);letter-spacing:.1em}
+  .phase h4{font-family:var(--display);font-size:18px;font-weight:500;margin:9px 0 10px}
+  .phase ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .phase li{font-size:13px;color:var(--bone-dim);font-weight:300;padding-left:18px;position:relative}
+  .phase li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--jade)}
+
+  .checklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:22px;padding-bottom:30px}
+  .check{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:15px 17px;background:var(--ink-2)}
+  .check .box{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--jade);flex:none;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .check .box svg{width:12px;height:12px;color:var(--jade)}
+  .check span{font-size:13.5px;color:var(--bone-dim);font-weight:300}
+  .check span b{color:var(--bone);font-weight:600;display:block;margin-bottom:2px}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:34px 0 50px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  footer .fb{font-family:var(--display);font-size:17px;font-weight:500}
+  footer .fb em{font-style:italic;color:var(--rose)}
+  footer p{font-size:12px;color:var(--sage);max-width:62ch;font-weight:300}
+  footer .credit{font-size:12px;color:var(--bone-dim);margin-top:6px}
+  footer .credit b{color:var(--rose);font-weight:500}
+
+  /* ---------- CREST LOGO ---------- */
+  .crest-wrap{display:flex;justify-content:center;margin:6px 0 30px;animation:fade 1.2s ease both}
+  @keyframes fade{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+  .crest{width:clamp(190px,34vw,250px);height:auto}
+  .crest .ring-txt{font-family:var(--display);font-weight:500;letter-spacing:.32em;fill:var(--gold);font-size:13.5px}
+  .crest .ring-txt.sm{font-size:10px;letter-spacing:.26em;fill:var(--bone-dim)}
+  .crest .micro{font-family:var(--mono);font-size:8px;letter-spacing:.32em;fill:var(--rose);text-transform:uppercase}
+
+  /* ---------- WHATSAPP SCREENSHOTS ---------- */
+  .shots{display:flex;gap:16px;overflow-x:auto;padding:8px 2px 20px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .shots::-webkit-scrollbar{height:6px}
+  .shots::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+  .shot{flex:0 0 auto;width:236px;scroll-snap-align:center}
+  .shot .frame{background:#000;border-radius:30px;padding:8px;border:1px solid #2a3a30;box-shadow:0 26px 50px -34px rgba(0,0,0,.9)}
+  .shot .scr{background:var(--wa-bg);border-radius:23px;overflow:hidden;height:438px;display:flex;flex-direction:column}
+  .shot .hd{display:flex;align-items:center;gap:9px;padding:10px 12px;background:#1F2C34}
+  .shot .hd .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--jade-deep),var(--rose-deep));display:flex;align-items:center;justify-content:center;flex:none}
+  .shot .hd .av svg{width:17px;height:17px}
+  .shot .hd .t{font-weight:600;font-size:12px;color:#E9EDEF;line-height:1.2}
+  .shot .hd .s{font-size:9.5px;color:var(--jade)}
+  .shot .bd{flex:1;overflow:hidden;padding:13px 11px;display:flex;flex-direction:column;gap:7px;background-image:radial-gradient(rgba(255,255,255,.025) 1px,transparent 1px);background-size:20px 20px}
+  .shot .bubble{max-width:86%;font-size:11.4px;padding:7px 9px;animation:none}
+  .shot .bubble .tm{font-size:8.5px}
+  .shot .qrow{display:flex;gap:5px;flex-wrap:wrap;margin-top:2px}
+  .shot .qrow span{font-size:10px;color:var(--wa);border:1px solid rgba(37,211,102,.45);border-radius:999px;padding:4px 9px}
+  .shot .cap{margin-top:13px;text-align:center;padding:0 6px}
+  .shot .cap .num{font-family:var(--mono);font-size:10px;color:var(--rose);letter-spacing:.12em}
+  .shot .cap .d{font-size:12px;color:var(--bone-dim);margin-top:4px;font-weight:300}
+
+  /* ---------- PAYMENT CHIPS ---------- */
+  .paywall{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .paychip{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:11px;padding:10px 14px;font-size:13px;font-weight:500;background:var(--ink-2)}
+  .paychip .pd{width:9px;height:9px;border-radius:50%;flex:none}
+  .paychip.lead{border-color:rgba(95,211,155,.45);background:rgba(95,211,155,.06)}
+  .paychip small{font-family:var(--mono);font-size:10px;color:var(--sage);font-weight:400}
+
+  /* ---------- BUSINESS PLAN ---------- */
+  .bp-snap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin:30px 0 26px}
+  .bp-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+  @media(max-width:820px){.bp-grid{grid-template-columns:1fr}}
+  .finrow{display:flex;align-items:center;gap:13px;padding:10px 0;border-bottom:1px solid var(--line-soft)}
+  .finrow:last-child{border:none}
+  .finrow .fl{flex:0 0 44%;font-size:13px;color:var(--bone)}
+  .finrow .fl small{display:block;font-size:11px;color:var(--sage);font-weight:300}
+  .finrow .fbar{flex:1;height:7px;background:var(--line);border-radius:4px;overflow:hidden}
+  .finrow .ff{height:100%;width:0;border-radius:4px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+  .finrow .fa{font-family:var(--mono);font-size:12.5px;width:74px;text-align:right;flex:none}
+  .fin-tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .fin-tot .l{font-weight:600}
+  .fin-tot .v{font-family:var(--display);font-size:24px;font-weight:600;color:var(--gold)}
+  .ue{display:flex;flex-direction:column;gap:0}
+  .uerow{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px}
+  .uerow:last-child{border:none}
+  .uerow .uel{color:var(--bone-dim)}
+  .uerow .uev{font-family:var(--mono);font-weight:600}
+  .uerow.hi .uel{color:var(--bone);font-weight:600}
+  .uerow.hi .uev{color:var(--jade);font-size:16px}
+  .chart-svg{width:100%;height:auto;display:block;overflow:visible}
+  .legendrow{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+  .legendrow .lg2{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--bone-dim)}
+  .legendrow .ln{width:18px;height:3px;border-radius:2px}
+  .floorplan{margin-top:6px}
+  .fp-svg{width:100%;height:auto;border:1px solid var(--line);border-radius:16px;background:var(--ink-2);display:block}
+  .fp-room{fill:rgba(95,211,155,.05);stroke:var(--line);stroke-width:1}
+  .fp-room.warm{fill:rgba(229,140,163,.06)}
+  .fp-room.gold{fill:rgba(216,178,94,.06)}
+  .fp-label{font-family:var(--body);font-size:11px;fill:var(--bone);font-weight:600}
+  .fp-sub{font-family:var(--mono);font-size:8.5px;fill:var(--sage);letter-spacing:.04em}
+  .fp-num{font-family:var(--mono);font-size:9px;fill:var(--gold)}
+  .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:6px}
+  .pillar{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--panel)}
+  .pillar .pi{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em}
+  .pillar h4{font-family:var(--display);font-size:18px;font-weight:500;margin:9px 0 7px}
+  .pillar p{font-size:13px;color:var(--bone-dim);font-weight:300}
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .stockbar .fill,.finrow .ff{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="nav">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 40 40" fill="none">
+      <path d="M20 35c0-9 0-13 0-13s-7 2-10-1c-3-3-2-9-2-9s6 0 9 3c2 2 3 7 3 7s1-5 3-7c3-3 9-3 9-3s1 6-2 9c-3 3-10 1-10 1" stroke="#5FD39B" stroke-width="1.4" stroke-linejoin="round"/>
+      <circle cx="20" cy="10.5" r="5" stroke="#E58CA3" stroke-width="1.3"/>
+      <path d="M20 7c2 0 3.3 1.5 3.3 3.3 0 1.6-1.3 2.8-2.9 2.8-1.3 0-2.3-1-2.3-2.2 0-1 .8-1.8 1.8-1.8" stroke="#E58CA3" stroke-width="1" stroke-linecap="round"/>
+    </svg>
+    <div class="name">Veld <em>&amp;</em> Rose</div>
+  </div>
+  <div class="scenes" id="scenes">
+    <button class="tab on" data-scene="store"><span class="n">01</span>Storefront</button>
+    <button class="tab" data-scene="whatsapp"><span class="n">02</span>WhatsApp concierge</button>
+    <button class="tab" data-scene="office"><span class="n">03</span>Back office</button>
+    <button class="tab" data-scene="play"><span class="n">04</span>The play</button>
+    <button class="tab" data-scene="plan"><span class="n">05</span>Business plan</button>
+  </div>
+</nav>
+
+<!-- ===== SCENE 1: STOREFRONT ===== -->
+<section class="scene on" data-scene="store">
+  <div class="hero">
+    <div class="glow"></div>
+    <div class="wrap">
+      <div class="crest-wrap">
+        <svg class="crest" viewBox="0 0 260 260" fill="none" role="img" aria-label="Veld and Rose crest">
+          <defs>
+            <path id="arcTop" d="M 43,130 a 87,87 0 0 1 174,0"/>
+            <path id="arcBot" d="M 43,130 a 87,87 0 0 0 174,0"/>
+          </defs>
+          <circle cx="130" cy="130" r="123" stroke="#D8B25E" stroke-width="1"/>
+          <circle cx="130" cy="130" r="115" stroke="rgba(236,230,216,.14)" stroke-width="1"/>
+          <circle cx="130" cy="130" r="70" stroke="rgba(216,178,94,.35)" stroke-width=".8"/>
+          <text class="ring-txt"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">VELD · &amp; · ROSE</textPath></text>
+          <text class="ring-txt sm"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">MOSSEL BAY · EST. 2026</textPath></text>
+          <g fill="#E58CA3"><path d="M12 130l5-5 5 5-5 5z"/><path d="M248 130l-5-5-5 5 5 5z"/></g>
+          <!-- center emblem: cannabis leaf crowned with a rose -->
+          <g transform="translate(130,120)">
+            <g stroke="#5FD39B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M0 54V4"/>
+              <path d="M0 4C0-14-3-34-18-46c0 0-2 24 8 36M0 4C-15 2-33 4-45-8c0 0 17 17 32 16M0 14C-12 19-24 29-28 45c0 0 15-11 24-22"/>
+              <path d="M0 4C0-14 3-34 18-46c0 0 2 24-8 36M0 4C15 2 33 4 45-8c0 0-17 17-32 16M0 14C12 19 24 29 28 45c0 0-15-11-24-22"/>
+            </g>
+            <g stroke="#E58CA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <circle cx="0" cy="-44" r="11"/>
+              <path d="M0-52c6 0 9.5 4.2 9.5 9.2 0 4.4-3.6 7.6-7.8 7.6-3.5 0-6-2.7-6-5.8 0-2.6 2-4.6 4.4-4.6 1.8 0 3.2 1.3 3.2 2.9"/>
+            </g>
+          </g>
+          <text class="micro" x="130" y="190" text-anchor="middle">Private Botanical Society · 21+</text>
+        </svg>
+      </div>
+      <span class="eyebrow">A private cannabis society · Mossel Bay, Garden Route</span>
+      <h1>Grown in private. <em>Served by invitation.</em></h1>
+      <p class="lede">Veld &amp; Rose is a members' society for grown South Africans who like their botanicals <b>considered</b>, their service <b>discreet</b>, and their concierge <b>one message away</b>. Founded by <b>Anke</b> on the Garden Route — no queues, no shopfront theatre, just a quiet menu and a green tick.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#" onclick="go('whatsapp');return false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.5-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9 .9-2.2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.3.6-.6.7-.8 1-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.7.8 2 1 .3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+          Request an invitation
+        </a>
+        <a class="btn btn-ghost" href="#garden">Browse the garden ↓</a>
+      </div>
+      <div class="wa-ribbon"><span class="wa-dot"></span> Anke's online — replies on WhatsApp, usually within 4 minutes.</div>
+      <div class="hero-meta">
+        <div class="hm"><span class="k">21+</span><span class="v">Members only</span></div>
+        <div class="hm"><span class="k">100%</span><span class="v">On WhatsApp</span></div>
+        <div class="hm"><span class="k">32</span><span class="v">Curated items</span></div>
+        <div class="hm"><span class="k">2hr</span><span class="v">Garden Route courier</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" id="garden">
+    <span class="eyebrow">The garden</span>
+    <div class="filters" id="filters">
+      <button class="chip on" data-f="all">Everything</button>
+      <button class="chip" data-f="Sativa">Sativa</button>
+      <button class="chip" data-f="Indica">Indica</button>
+      <button class="chip" data-f="Hybrid">Hybrid</button>
+      <button class="chip" data-f="Pre-Roll">Pre-rolls</button>
+      <button class="chip" data-f="Concentrate">Dabs &amp; resin</button>
+      <button class="chip" data-f="Edible">Edibles</button>
+      <button class="chip" data-f="CBD">Wellness · CBD</button>
+      <button class="chip" data-f="Seeds">Seeds</button>
+    </div>
+    <div class="garden" id="gardenGrid"></div>
+  </div>
+</section>
+
+<!-- ===== SCENE 2: WHATSAPP ===== -->
+<section class="scene" data-scene="whatsapp">
+  <div class="wrap sec-head">
+    <span class="eyebrow">The concierge</span>
+    <h2>The whole shop fits in <em>one chat thread.</em></h2>
+    <p>This is the niche bit. No app to download, no card details on a strange site — your member texts the concierge, the catalogue lives inside WhatsApp, and stock is reserved the moment she taps a reply. Watch a real order flow play out.</p>
+  </div>
+
+  <div class="wrap wa-layout">
+    <div class="phone">
+      <div class="screen">
+        <div class="wa-head">
+          <div class="wa-av">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 20c0-5 0-7 0-7s-4 1-6-1-1-5-1-5 3 0 5 2c1 1 2 4 2 4s1-3 2-4c2-2 5-2 5-2s1 3-1 5-6 1-6 1" stroke="#ECE6D8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="6.5" r="2.4" stroke="#ECE6D8" stroke-width="1.2"/></svg>
+          </div>
+          <div class="wa-meta">
+            <span class="t">Anke · Veld &amp; Rose</span>
+            <span class="s">founder &amp; concierge · online</span>
+          </div>
+        </div>
+        <div class="wa-body" id="waBody"></div>
+        <div id="waQR"></div>
+        <div class="wa-foot">
+          <div class="inp">Message</div>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#8696A0"><path d="M3 20.5 21 12 3 3.5 3 10l13 2-13 2z"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="annot" id="annot">
+        <div class="ann" data-ann="0"><h4>Catalogue inside the chat</h4><p>Members never leave WhatsApp. The concierge pulls live availability and the <b>member rate</b> straight from your inventory — the same database the back office runs on.</p></div>
+        <div class="ann" data-ann="1"><h4>Tap-to-order, no typing</h4><p>Quick-reply buttons turn a chat into a checkout. Each tap is logged against the member's profile so the second order is even faster.</p></div>
+        <div class="ann" data-ann="2"><h4>Stock reserved live</h4><p>The moment she confirms grams, the units are held and the on-hand count drops in the back office. <b>No double-selling the last of the Karoo Night.</b></p></div>
+        <div class="ann" data-ann="3"><h4>Fulfilment &amp; payment, her choice</h4><p>Lounge collection or discreet Garden Route courier; a <b>PayShap</b> link, Yoco / SnapScan / Ozow, or cash on delivery. The whole leg happens in-thread.</p></div>
+        <div class="ann" data-ann="4"><h4>Concierge upsell</h4><p>Purchase history powers a gentle nudge — a CBD refill, the new house cross. This is where the <b>margin and the loyalty</b> live.</p></div>
+      </div>
+      <div class="wa-replay"><button onclick="playChat()">↻ Replay the order</button></div>
+    </div>
+  </div>
+
+  <div class="wrap sec-head" style="padding-top:clamp(40px,6vw,66px)">
+    <span class="eyebrow">Example screens</span>
+    <h2>What a member actually <em>sees.</em></h2>
+    <p>Four moments from a real thread, left to right — joining, ordering, paying, and the dispatch ping. Swipe through them.</p>
+  </div>
+  <div class="wrap">
+    <div class="shots">
+      <div class="shot">
+        <div class="frame"><div class="scr">
+          <div class="hd"><div class="av"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20c0-5 0-7 0-7s-4 1-6-1-1-5-1-5 3 0 5 2c1 1 2 4 2 4s1-3 2-4c2-2 5-2 5-2s1 3-1 5-6 1-6 1" stroke="#ECE6D8" stroke-width="1.2"/><circle cx="12" cy="6.5" r="2.4" stroke="#ECE6D8" stroke-width="1.2"/></svg></div><div><div class="t">Anke · Veld &amp; Rose</div><div class="s">online</div></div></div>
+          <div class="bd">
+            <div class="bubble b-out">Hi, I got an invite code from a friend — VR-ROSE ✨<span class="tm">14:02 <span class="tick">✓✓</span></span></div>
+            <div class="bubble b-in">Welcome 🌿 Lovely to have you. First — are you 21 or older? I'll need a quick ID check to open the menu.<span class="tm">14:02</span></div>
+            <div class="bubble b-out">Yes, 32. Here's my ID 📎<span class="tm">14:03 <span class="tick">✓✓</span></span></div>
+            <div class="bubble b-in">Verified ✅ You're a member. Here's the garden — flower, pre-rolls, dabs, edibles &amp; wellness. What are you after?<span class="tm">14:03</span></div>
+            <div class="qrow"><span>See the menu</span><span>What's new</span></div>
+          </div>
+        </div></div>
+        <div class="cap"><div class="num">01 · JOIN</div><div class="d">Invite code, 21+ ID check, then the menu opens.</div></div>
+      </div>
+
+      <div class="shot">
+        <div class="frame"><div class="scr">
+          <div class="hd"><div class="av"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20c0-5 0-7 0-7s-4 1-6-1-1-5-1-5 3 0 5 2c1 1 2 4 2 4s1-3 2-4c2-2 5-2 5-2s1 3-1 5-6 1-6 1" stroke="#ECE6D8" stroke-width="1.2"/><circle cx="12" cy="6.5" r="2.4" stroke="#ECE6D8" stroke-width="1.2"/></svg></div><div><div class="t">Anke · Veld &amp; Rose</div><div class="s">online</div></div></div>
+          <div class="bd">
+            <div class="bubble b-out">Two Atelier pre-rolls and a bar of the dark choc 🍫<span class="tm">14:06 <span class="tick">✓✓</span></span></div>
+            <div class="bubble b-in">Good taste 🌹 Member rate:<br>• 2× Atelier pre-roll — R220<br>• Dark Chocolate Bar 50mg — R180<br><b>Subtotal R400.</b> Held under #VR-0571.<span class="tm">14:06</span></div>
+            <div class="bubble b-in">Anything from the wellness shelf? Your Rose CBD oil is running low 😉<span class="tm">14:07</span></div>
+            <div class="qrow"><span>Add CBD oil</span><span>That's all</span></div>
+          </div>
+        </div></div>
+        <div class="cap"><div class="num">02 · ORDER</div><div class="d">Tap to add, member pricing, live stock hold + a gentle upsell.</div></div>
+      </div>
+
+      <div class="shot">
+        <div class="frame"><div class="scr">
+          <div class="hd"><div class="av"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20c0-5 0-7 0-7s-4 1-6-1-1-5-1-5 3 0 5 2c1 1 2 4 2 4s1-3 2-4c2-2 5-2 5-2s1 3-1 5-6 1-6 1" stroke="#ECE6D8" stroke-width="1.2"/><circle cx="12" cy="6.5" r="2.4" stroke="#ECE6D8" stroke-width="1.2"/></svg></div><div><div class="t">Anke · Veld &amp; Rose</div><div class="s">online</div></div></div>
+          <div class="bd">
+            <div class="bubble b-in">That's <b>R400</b> + R45 courier to Hartenbos = <b>R445</b>. How would you like to pay?<span class="tm">14:08</span></div>
+            <div class="qrow"><span>PayShap</span><span>Yoco link</span><span>SnapScan</span><span>Cash on delivery</span></div>
+            <div class="bubble b-out">PayShap 🙏<span class="tm">14:08 <span class="tick">✓✓</span></span></div>
+            <div class="bubble b-in">Here you go — tap to pay R445 🔗<br>🟢 payshap.vr/445-0571<span class="tm">14:08</span></div>
+            <div class="bubble b-in">Paid, thank you 💚 Packing now.<span class="tm">14:11</span></div>
+          </div>
+        </div></div>
+        <div class="cap"><div class="num">03 · PAY</div><div class="d">PayShap first, with Yoco, SnapScan, Ozow &amp; cash on delivery.</div></div>
+      </div>
+
+      <div class="shot">
+        <div class="frame"><div class="scr">
+          <div class="hd"><div class="av"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20c0-5 0-7 0-7s-4 1-6-1-1-5-1-5 3 0 5 2c1 1 2 4 2 4s1-3 2-4c2-2 5-2 5-2s1 3-1 5-6 1-6 1" stroke="#ECE6D8" stroke-width="1.2"/><circle cx="12" cy="6.5" r="2.4" stroke="#ECE6D8" stroke-width="1.2"/></svg></div><div><div class="t">Anke · Veld &amp; Rose</div><div class="s">online</div></div></div>
+          <div class="bd">
+            <div class="bubble b-in">On its way 🛵 Your courier is Sive — ETA 35 min. Discreet plain packaging, no branding.<span class="tm">14:24</span></div>
+            <div class="bubble b-in">📍 Track: vr.co.za/t/0571<span class="tm">14:24</span></div>
+            <div class="bubble b-out">Amazing, thank you Anke 🙌<span class="tm">14:25 <span class="tick">✓✓</span></span></div>
+            <div class="bubble b-in">Always a pleasure 🌿 You've earned 44 Rose points — 6% off your next order. See you soon x<span class="tm">14:25</span></div>
+          </div>
+        </div></div>
+        <div class="cap"><div class="num">04 · DISPATCH</div><div class="d">Tracking, discreet packaging, loyalty points — done in-thread.</div></div>
+      </div>
+    </div>
+
+    <div class="paywall">
+      <div class="paychip lead"><span class="pd" style="background:var(--jade)"></span>PayShap <small>instant · default</small></div>
+      <div class="paychip"><span class="pd" style="background:var(--gold)"></span>Yoco <small>card link</small></div>
+      <div class="paychip"><span class="pd" style="background:#7FB2E8"></span>SnapScan <small>QR</small></div>
+      <div class="paychip"><span class="pd" style="background:var(--rose)"></span>Ozow <small>EFT</small></div>
+      <div class="paychip"><span class="pd" style="background:var(--amber)"></span>Zapper <small>QR</small></div>
+      <div class="paychip"><span class="pd" style="background:var(--bone-dim)"></span>Cash on delivery <small>courier collects</small></div>
+    </div>
+  </div>
+
+  <div class="wrap sec-head" style="padding-top:clamp(40px,6vw,70px)">
+    <span class="eyebrow">Under the hood</span>
+    <h2>What actually powers the <em>depot.</em></h2>
+    <p>Sexy on the front, boringly reliable on the back. Here's the realistic stack for a South African build — most of it off-the-shelf and affordable to start.</p>
+  </div>
+  <div class="wrap">
+    <div class="stack">
+      <div class="stack-card"><span class="num">/ MESSAGING</span><h4>WhatsApp Business Platform</h4><p>Start on the free Business app with a catalogue + saved replies. Graduate to the Cloud API for automated flows, broadcast lists and a verified green tick.</p><div class="tools"><span class="pill">WA Business</span><span class="pill">Cloud API</span><span class="pill">Catalogue</span></div></div>
+      <div class="stack-card"><span class="num">/ BRAIN</span><h4>Flow + human handoff</h4><p>A lightweight bot handles browse → reserve → pay, then hands to a human concierge for anything unusual. The member never feels the seam.</p><div class="tools"><span class="pill">Flow builder</span><span class="pill">Live agent</span></div></div>
+      <div class="stack-card"><span class="num">/ MONEY</span><h4>Local payment links</h4><p>Send a one-tap link — South Africans already trust these. PayShap is instant and free to receive; cash on delivery for the cautious.</p><div class="tools"><span class="pill">PayShap</span><span class="pill">Yoco</span><span class="pill">SnapScan</span><span class="pill">Ozow</span><span class="pill">Zapper</span><span class="pill">Cash on delivery</span></div></div>
+      <div class="stack-card"><span class="num">/ FULFILMENT</span><h4>Collection &amp; courier</h4><p>Lounge pickup at the Mossel Bay rooms with a member-ID check, or a discreet Garden Route courier with a tracking ping at dispatch.</p><div class="tools"><span class="pill">Pargo</span><span class="pill">Courier Guy</span><span class="pill">Lounge pickup</span></div></div>
+      <div class="stack-card"><span class="num">/ TRUTH</span><h4>Inventory &amp; members DB</h4><p>One source of truth behind it all — stock, pricing tiers, member profiles and order history. Tab 03 is this database wearing a dashboard.</p><div class="tools"><span class="pill">SQLite → Postgres</span><span class="pill">CRM</span></div></div>
+      <div class="stack-card"><span class="num">/ GATE</span><h4>Age &amp; membership gate</h4><p>Invitation-only sign-up with ID verification (21+) before the catalogue ever opens. This keeps the society private — and keeps Anke compliant.</p><div class="tools"><span class="pill">21+ verify</span><span class="pill">Invite code</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SCENE 3: BACK OFFICE ===== -->
+<section class="scene" data-scene="office">
+  <div class="wrap sec-head">
+    <span class="eyebrow">Back office</span>
+    <h2>Stock, pricing and the last gram of <em>Karoo Night.</em></h2>
+    <p>The owner's view. Live on-hand counts, member-vs-guest pricing, margin at a glance, and an alert the second something dips below par. This is the inventory the WhatsApp concierge reads from.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="kpis" id="kpis"></div>
+
+    <div class="table-wrap">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>SKU</th><th>Product</th><th>Type</th><th>Potency</th>
+              <th>Stock on hand</th><th class="r">Member</th><th class="r">Guest</th><th class="r">Margin</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="invBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sec-head" style="padding-top:clamp(40px,6vw,64px)">
+      <span class="eyebrow">Sales &amp; usage</span>
+      <h2 style="font-size:clamp(24px,3.6vw,34px)">What's moving, and what's <em>just sitting there.</em></h2>
+      <p>The last 30 days at a glance — revenue, your fastest movers, and where the money actually comes from. The kind of view that tells you to grow more Rooibos Kush and ease off the grinders.</p>
+    </div>
+
+    <div class="analytics">
+      <div class="chartcard">
+        <div class="ch-h"><h3>Weekly revenue</h3><span class="sub">last 8 weeks</span></div>
+        <div class="vbars" id="vbars"></div>
+      </div>
+      <div class="chartcard">
+        <div class="ch-h"><h3>Top sellers</h3><span class="sub">by revenue · 30d</span></div>
+        <div class="hbars" id="hbars"></div>
+      </div>
+    </div>
+
+    <div class="chartcard mixcard">
+      <div class="ch-h"><h3>Where the money comes from</h3><span class="sub">30-day mix</span></div>
+      <div class="mixgrid">
+        <div>
+          <div class="lg" style="margin-bottom:4px;font-weight:600;color:var(--bone)">Revenue by category</div>
+          <div class="segbar" id="segbar"></div>
+          <div class="seglegend" id="seglegend"></div>
+        </div>
+        <div>
+          <div class="lg" style="margin-bottom:4px;font-weight:600;color:var(--bone)">Member vs guest</div>
+          <div class="split" id="split"></div>
+          <div class="lg" style="margin-top:10px;color:var(--sage);font-size:11.5px">Members are 78% of revenue — the club model is doing its job.</div>
+        </div>
+      </div>
+      <div class="ministats" id="ministats"></div>
+    </div>
+
+      <div class="panel">
+        <h3>Pricing tiers</h3>
+        <p class="ph">Same gram, three doors. The club rewards membership; guests subsidise it.</p>
+        <div class="tier"><div class="tl"><span class="nm">Guest day-pass</span><span class="ds">Trial members · full rate</span></div><span class="tp">R78<small style="font-size:11px;color:var(--sage)">/g</small></span></div>
+        <div class="tier"><div class="tl"><span class="nm">Member</span><span class="ds">Monthly society fee · house rate</span></div><span class="tp">R60<small style="font-size:11px;color:var(--sage)">/g</small></span></div>
+        <div class="tier"><div class="tl"><span class="nm">Rose tier</span><span class="ds">Annual · concierge + 12% off</span></div><span class="tp">R53<small style="font-size:11px;color:var(--sage)">/g</small></span></div>
+      </div>
+      <div class="panel">
+        <h3>Price builder · Rooibos Kush</h3>
+        <p class="ph">How a member price is set — cost in, margin protected, rate out.</p>
+        <div class="builder">
+          <div class="brow"><span class="bl">Landed cost / g</span><span class="bv gold">R33.00</span></div>
+          <div class="brow"><span class="bl">Handling &amp; loss buffer</span><span class="bv">+ R6.00</span></div>
+          <div class="brow"><span class="bl">Target margin</span><span class="bv jade" style="color:var(--jade)">62%</span></div>
+          <div class="marginbar"><div class="mf"></div></div>
+          <div class="brow tot"><span class="bl">Member rate / g</span><span class="bv">R60.00</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SCENE 4: THE PLAY ===== -->
+<section class="scene" data-scene="play">
+  <div class="wrap sec-head">
+    <span class="eyebrow">The play</span>
+    <h2>How to launch this without <em>stepping on a rake.</em></h2>
+    <p>The opportunity is real and the timing is good — but the way you frame the business decides whether it's legal. Here's the honest map for South Africa as it stands in 2026.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="legal-band">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 2 21h20L12 3Z" stroke-linejoin="round"/><path d="M12 10v5" stroke-linecap="round"/><circle cx="12" cy="18" r=".6" fill="currentColor" stroke="none"/></svg>
+      <div>
+        <h3>The one thing to get right first</h3>
+        <p>Private adult use, possession and cultivation are legal under the <b>Cannabis for Private Purposes Act (Act 7 of 2024)</b>. But <b>commercial over-the-counter sale of recreational cannabis is still not legal</b> — the commercial framework is being drafted and isn't expected to land before late 2026/2027. So you cannot simply open a shop and sell flower across a counter. You <i>can</i> build everything below. This is a concept, not legal advice — confirm the current position with a cannabis attorney before you trade.</p>
+      </div>
+    </div>
+
+    <span class="eyebrow">Where the green light actually is</span>
+    <div class="lanes">
+      <div class="lane"><span class="badge green">Workable now</span><h4>Private members' society</h4><p>A non-commercial club where members cover the cost of collective private cultivation rather than "buying" flower. This is the lane Veld &amp; Rose is built for — invitation-only, 21+, the brand and the WhatsApp concierge fit it perfectly. Structure it carefully with a lawyer.</p></div>
+      <div class="lane"><span class="badge green">Workable now</span><h4>CBD &amp; hemp wellness</h4><p>Low-dose CBD oils, balms and topicals are legally sold within the Health Department's thresholds. A clean, sellable retail line that needs no club membership — your public-facing, fully-legal revenue from day one.</p></div>
+      <div class="lane"><span class="badge green">Workable now</span><h4>Seeds, clones &amp; grow kit</h4><p>Selling seeds and cultivation supplies is permitted. Pairs beautifully with a "grow-your-own" members' angle and the heritage-strain story.</p></div>
+      <div class="lane"><span class="badge amber">Handle with care</span><h4>Edibles &amp; infused goods</h4><p>The most legally sensitive line. SA's rules on cannabis in foodstuffs are unsettled — proposed prohibitions were published then withdrawn in 2025. Keep edibles strictly inside the private members' club, never on the public CBD shelf, and take specific legal advice on them.</p></div>
+      <div class="lane"><span class="badge amber">Licensed only</span><h4>Medical cannabis</h4><p>A real market, but it runs through SAHPRA and Section 21 of the Medicines Act. Higher barrier, longer game — park it as a Phase 3 ambition.</p></div>
+    </div>
+
+    <span class="eyebrow">Build it in three honest phases</span>
+    <div class="road">
+      <div class="phase">
+        <span class="pn">PHASE 01 · weeks 1–6</span>
+        <h4>Soft launch, by hand</h4>
+        <ul>
+          <li>Membership structure + 21&#43; invite flow, set up with an attorney</li>
+          <li>WhatsApp Business app, manual catalogue, Anke as the concierge</li>
+          <li>CBD wellness line live and selling publicly</li>
+          <li>Spreadsheet or SQLite for stock — prove the demand cheaply</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <span class="pn">PHASE 02 · months 2–5</span>
+        <h4>Automate the depot</h4>
+        <ul>
+          <li>WhatsApp Cloud API + bot flow with human handoff</li>
+          <li>Inventory synced to the chat — live reserve &amp; member pricing</li>
+          <li>PayShap, Yoco &amp; SnapScan links + cash on delivery</li>
+          <li>Garden Route courier + lounge collection with ID check</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <span class="pn">PHASE 03 · month 6&#43;</span>
+        <h4>Brand &amp; flip the switch</h4>
+        <ul>
+          <li>Member CRM, loyalty &amp; the Rose annual tier</li>
+          <li>Analytics: best sellers, reorder automation, member churn</li>
+          <li>Be regulation-ready so you flip to licensed retail the day it opens</li>
+          <li>Explore the medical / SAHPRA pathway if it fits</li>
+        </ul>
+      </div>
+    </div>
+
+    <span class="eyebrow">Guardrails — keep these tight</span>
+    <div class="checklist">
+      <div class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Stay private &amp; invitation-only</b>Public THC advertising and open sale are where businesses get burned. Keep the club genuinely members-only.</span></div>
+      <div class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Hard 21+ gate</b>Verify age at sign-up, every member, no exceptions. Non-negotiable and good for the brand.</span></div>
+      <div class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>POPIA from day one</b>You're holding ID and chat data. Consent, secure storage, a privacy policy — bake it in early.</span></div>
+      <div class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>A real attorney on the club structure</b>The members'-club model only works if it's set up properly. Spend here first — it's the cheapest insurance you'll buy.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SCENE 5: BUSINESS PLAN ===== -->
+<section class="scene" data-scene="plan">
+  <div class="wrap sec-head">
+    <span class="eyebrow">Business plan</span>
+    <h2>The numbers behind the <em>romance.</em></h2>
+    <p>What it costs to open the Mossel Bay rooms, what it costs to keep the lights on, when it pays for itself, and how it grows. Illustrative figures for planning — not a forecast, and not financial advice.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="bp-snap" id="bpSnap"></div>
+
+    <div class="bp-grid">
+      <div class="chartcard">
+        <div class="ch-h"><h3>Start-up capital</h3><span class="sub">once-off</span></div>
+        <div id="startup"></div>
+        <div class="fin-tot"><span class="l">Total to open the doors</span><span class="v">R500k</span></div>
+      </div>
+      <div class="chartcard">
+        <div class="ch-h"><h3>Monthly fixed costs</h3><span class="sub">to keep open</span></div>
+        <div id="fixed"></div>
+        <div class="fin-tot"><span class="l">Fixed cost / month</span><span class="v">R103k</span></div>
+      </div>
+    </div>
+
+    <div class="bp-grid">
+      <div class="chartcard">
+        <div class="ch-h"><h3>Unit economics</h3><span class="sub">per member · per month</span></div>
+        <div class="ue">
+          <div class="uerow"><span class="uel">Avg spend / member / month</span><span class="uev gold">R1,250</span></div>
+          <div class="uerow"><span class="uel">— membership fee</span><span class="uev">R150</span></div>
+          <div class="uerow"><span class="uel">— products (≈2 orders)</span><span class="uev">R1,100</span></div>
+          <div class="uerow"><span class="uel">Gross margin on product</span><span class="uev" style="color:var(--jade)">62%</span></div>
+          <div class="uerow"><span class="uel">Variable cost / member</span><span class="uev">R418</span></div>
+          <div class="uerow hi"><span class="uel">Contribution / member / month</span><span class="uev">R832</span></div>
+        </div>
+      </div>
+      <div class="chartcard">
+        <div class="ch-h"><h3>Break-even</h3><span class="sub">revenue vs total cost</span></div>
+        <div id="bechart"></div>
+        <div class="legendrow">
+          <span class="lg2"><span class="ln" style="background:var(--jade)"></span>Revenue</span>
+          <span class="lg2"><span class="ln" style="background:var(--amber)"></span>Total cost</span>
+          <span class="lg2"><span class="ln" style="background:var(--rose)"></span>Break-even ≈ month 4</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="chartcard" style="margin-bottom:18px">
+      <div class="ch-h"><h3>Member growth — year one</h3><span class="sub">~124 members to break even</span></div>
+      <div class="vbars" id="growthBars"></div>
+    </div>
+
+    <div class="sec-head" style="padding-top:clamp(30px,5vw,50px)">
+      <span class="eyebrow">The layout</span>
+      <h2 style="font-size:clamp(24px,3.6vw,34px)">The Mossel Bay <em>rooms.</em></h2>
+      <p>A small, discreet premises near the Point — front-of-house for members and 21+ checks, a secure dispensary vault, a packing and courier desk, and Anke's office. Cultivation stays off-site and private.</p>
+    </div>
+    <div class="floorplan">
+      <svg class="fp-svg" viewBox="0 0 720 380" role="img" aria-label="Lounge floor plan">
+        <rect x="8" y="8" width="704" height="364" rx="10" fill="none" stroke="rgba(216,178,94,.3)"/>
+        <!-- entrance / 21+ -->
+        <rect class="fp-room warm" x="24" y="24" width="180" height="150" rx="6"/>
+        <text class="fp-num" x="36" y="48">01</text>
+        <text class="fp-label" x="36" y="92">Entrance &amp; 21+ check</text>
+        <text class="fp-sub" x="36" y="110">ID verify · invite code</text>
+        <text class="fp-sub" x="36" y="124">discreet street door</text>
+        <!-- member lounge -->
+        <rect class="fp-room" x="216" y="24" width="290" height="220" rx="6"/>
+        <text class="fp-num" x="228" y="48">02</text>
+        <text class="fp-label" x="228" y="92">Member lounge</text>
+        <text class="fp-sub" x="228" y="110">seating · tasting bar · consult</text>
+        <text class="fp-sub" x="228" y="124">where Anke greets members</text>
+        <circle cx="300" cy="170" r="22" fill="none" stroke="var(--line)"/>
+        <circle cx="380" cy="190" r="22" fill="none" stroke="var(--line)"/>
+        <circle cx="445" cy="160" r="22" fill="none" stroke="var(--line)"/>
+        <!-- dispensary vault -->
+        <rect class="fp-room gold" x="518" y="24" width="178" height="150" rx="6"/>
+        <text class="fp-num" x="530" y="48">03</text>
+        <text class="fp-label" x="530" y="92">Dispensary vault</text>
+        <text class="fp-sub" x="530" y="110">secured stock · safe</text>
+        <text class="fp-sub" x="530" y="124">live inventory source</text>
+        <!-- packing / courier -->
+        <rect class="fp-room" x="518" y="186" width="178" height="160" rx="6"/>
+        <text class="fp-num" x="530" y="210">04</text>
+        <text class="fp-label" x="530" y="254">Packing &amp; courier desk</text>
+        <text class="fp-sub" x="530" y="272">discreet packaging</text>
+        <text class="fp-sub" x="530" y="286">courier dispatch + tracking</text>
+        <!-- anke office -->
+        <rect class="fp-room warm" x="24" y="186" width="180" height="160" rx="6"/>
+        <text class="fp-num" x="36" y="210">05</text>
+        <text class="fp-label" x="36" y="254">Anke's office</text>
+        <text class="fp-sub" x="36" y="272">concierge HQ · WhatsApp</text>
+        <text class="fp-sub" x="36" y="286">back office &amp; CCTV</text>
+        <!-- corridor label -->
+        <rect class="fp-room" x="216" y="256" width="290" height="90" rx="6"/>
+        <text class="fp-num" x="228" y="280">06</text>
+        <text class="fp-label" x="228" y="306">Members' garden patio</text>
+        <text class="fp-sub" x="228" y="324">private courtyard · 21+ only</text>
+      </svg>
+    </div>
+
+    <div class="sec-head" style="padding-top:clamp(30px,5vw,50px)">
+      <span class="eyebrow">Strategy</span>
+      <h2 style="font-size:clamp(24px,3.6vw,34px)">Why this <em>wins.</em></h2>
+    </div>
+    <div class="pillars">
+      <div class="pillar"><span class="pi">/ 01</span><h4>Niche, not mass</h4><p>A small, beautiful, invitation-only society beats a crowded dispensary race. High service, high margin, low headcount — and a brand people want to belong to.</p></div>
+      <div class="pillar"><span class="pi">/ 02</span><h4>Recurring revenue</h4><p>Membership fees plus repeat orders make revenue predictable. Every new member compounds; the Rose annual tier locks in the best ones.</p></div>
+      <div class="pillar"><span class="pi">/ 03</span><h4>Channel = moat</h4><p>The WhatsApp concierge is low-cost to run and impossible to commoditise — the relationship with Anke is the product as much as the flower.</p></div>
+      <div class="pillar"><span class="pi">/ 04</span><h4>Ready for the switch</h4><p>When SA opens licensed retail, Veld &amp; Rose already has the brand, the members, the systems and the data to flip on day one.</p></div>
+    </div>
+
+    <div class="legal-band" style="margin-top:30px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 2 21h20L12 3Z" stroke-linejoin="round"/><path d="M12 10v5" stroke-linecap="round"/><circle cx="12" cy="18" r=".6" fill="currentColor" stroke="none"/></svg>
+      <div>
+        <h3>On these numbers</h3>
+        <p>Every figure here is illustrative — a planning sandbox, not a forecast or financial advice. Costs in Mossel Bay, member uptake and margins will be specific to Anke's premises, suppliers and the legal structure she lands on. Build the real model with an accountant, and the legal structure with a cannabis attorney, before committing capital.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="fb">Veld <em>&amp;</em> Rose</div>
+      <p style="margin-top:8px">A working concept &amp; playbook — built to show the experience, not to trade. South African cannabis law is evolving; verify the current position and structure the business with a qualified attorney before launch.</p>
+      <p class="credit">For <b>Anke</b> · Mossel Bay, Garden Route · a private botanical society</p>
+    </div>
+    <p style="text-align:right">Concept deck · 2026<br>Storefront · WhatsApp · Inventory · Strategy · Plan</p>
+  </div>
+</footer>
+
+<script>
+/* ---------- DATA ---------- */
+const products = [
+  {sku:'VR-DP01',name:'Durban Poison',cat:'Sativa',pot:'THC 22%',desc:'Citrus-sharp landrace. A sunrise high — clean, talkative, busy-day green.',onHand:148,unit:'g',par:120,cost:30,member:55,guest:72,sold:210},
+  {sku:'VR-SG02',name:'Swazi Gold',cat:'Sativa',pot:'THC 19%',desc:'Old-school heritage. Long, golden and gentle on the comedown.',onHand:92,unit:'g',par:100,cost:28,member:50,guest:66,sold:165},
+  {sku:'VR-MC03',name:'Malawi Cob',cat:'Sativa',pot:'THC 20%',desc:'Cured the traditional way. Warm, patient, deeply aromatic.',onHand:58,unit:'g',par:80,cost:34,member:58,guest:75,sold:120},
+  {sku:'VR-LH04',name:'Lemon Haze',cat:'Sativa',pot:'THC 22%',desc:'Sharp, zesty, glass-clear. The afternoon pick-me-up.',onHand:130,unit:'g',par:110,cost:31,member:57,guest:74,sold:175},
+  {sku:'VR-RK05',name:'Rooibos Kush',cat:'Hybrid',pot:'THC 21%',desc:'The house cross. Red-bush calm with a velvet finish — our quiet bestseller.',onHand:210,unit:'g',par:140,cost:33,member:60,guest:78,sold:340},
+  {sku:'VR-CC06',name:'Cape Cookies',cat:'Hybrid',pot:'THC 23%',desc:'Sweet, dense, sociable. Pairs with a long Sunday lunch.',onHand:96,unit:'g',par:120,cost:34,member:62,guest:80,sold:230},
+  {sku:'VR-TC07',name:'Table Cloth',cat:'Indica',pot:'THC 23%',desc:'Rolls in like the mountain mist. For the slow part of the evening.',onHand:175,unit:'g',par:130,cost:31,member:58,guest:76,sold:245},
+  {sku:'VR-KN08',name:'Karoo Night',cat:'Indica',pot:'THC 24%',desc:'Heavy, herbal, star-quiet. The last word before sleep.',onHand:44,unit:'g',par:90,cost:35,member:64,guest:82,sold:198},
+  {sku:'VR-NL09',name:'Northern Lights',cat:'Indica',pot:'THC 21%',desc:'Classic couch-soft glow. Reliable as a winter blanket.',onHand:188,unit:'g',par:130,cost:32,member:59,guest:77,sold:205},
+  {sku:'VR-PR10',name:'House Pre-Roll',cat:'Pre-Roll',pot:'THC 20%',desc:'A perfectly rolled gram of the Rooibos Kush. Grab-and-glide.',onHand:320,unit:'ea',par:200,cost:22,member:45,guest:60,sold:420},
+  {sku:'VR-PR11',name:'Atelier Pre-Roll · resin-dipped',cat:'Pre-Roll',pot:'THC 32%',desc:'Bespoke. Flower dipped in live resin, dusted in kief. Hand-rolled to order.',onHand:90,unit:'ea',par:80,cost:45,member:110,guest:135,sold:140},
+  {sku:'VR-PR12',name:'Rose Petal Pre-Roll',cat:'Pre-Roll',pot:'THC 28%',desc:'House signature — wrapped with rose petal, infused, slow-burning and pretty.',onHand:70,unit:'ea',par:60,cost:40,member:95,guest:120,sold:96},
+  {sku:'VR-HH13',name:'Bubble Hash · 1g',cat:'Concentrate',pot:'THC 45%',desc:'Ice-water washed, hand-pressed, spice-warm. A members\u2019 ritual.',onHand:60,unit:'g',par:50,cost:60,member:120,guest:150,sold:88},
+  {sku:'VR-LR14',name:'Live Resin Dab · 1g',cat:'Concentrate',pot:'THC 78%',desc:'Solventless, single-strain, terpene-loud. The connoisseur shelf.',onHand:22,unit:'g',par:25,cost:200,member:420,guest:480,sold:24},
+  {sku:'VR-SH15',name:'Shatter · 1g',cat:'Concentrate',pot:'THC 82%',desc:'Glass-clear, snap-and-dab, potent. Handle with respect.',onHand:30,unit:'g',par:30,cost:190,member:400,guest:460,sold:19},
+  {sku:'VR-RO16',name:'Rosin Press · 1g',cat:'Concentrate',pot:'THC 71%',desc:'Heat-and-pressure only. Pure flavour for the purists.',onHand:18,unit:'g',par:25,cost:180,member:380,guest:440,sold:26},
+  {sku:'VR-ED17',name:'Honey Drops · 10pk',cat:'Edible',pot:'5mg ea',desc:'Micro-dose lozenges with Cape honey. Easy, social, low-and-slow.',onHand:40,unit:'ea',par:30,cost:60,member:140,guest:170,sold:35},
+  {sku:'VR-ED18',name:'Dark Chocolate Bar',cat:'Edible',pot:'50mg',desc:'70% Karoo cacao, scored into 10 squares. One square is plenty.',onHand:28,unit:'ea',par:25,cost:75,member:180,guest:210,sold:30},
+  {sku:'VR-ED19',name:'Rooibos Gummies · 10pk',cat:'Edible',pot:'10mg ea',desc:'Red-bush and wild peach. The members\u2019 favourite nightcap.',onHand:22,unit:'ea',par:30,cost:80,member:190,guest:220,sold:44},
+  {sku:'VR-CB20',name:'Rose CBD Oil 1000mg',cat:'CBD',pot:'CBD 1000mg',desc:'Full-spectrum drops for winding down. The legal, public-facing hero.',onHand:38,unit:'ea',par:30,cost:180,member:420,guest:480,sold:64},
+  {sku:'VR-VB21',name:'Veld Balm 50ml',cat:'CBD',pot:'CBD 250mg',desc:'Botanical salve for tired hands and shoulders. Smells like bush after rain.',onHand:26,unit:'ea',par:25,cost:95,member:220,guest:260,sold:41},
+  {sku:'VR-CV22',name:'CBD Vape Pen',cat:'CBD',pot:'CBD 400mg',desc:'Discreet, rechargeable, no smoke. For the office drawer.',onHand:54,unit:'ea',par:40,cost:90,member:240,guest:280,sold:49},
+  {sku:'VR-SD23',name:'Heritage Seeds · 5pk',cat:'Seeds',pot:'—',desc:'Start your own private grow. Legal to own, legal to gift.',onHand:64,unit:'ea',par:40,cost:120,member:350,guest:400,sold:22},
+  {sku:'VR-GR24',name:'Brass Grinder',cat:'Accessory',pot:'—',desc:'Weighty, four-piece, kief-catching. A little luxury object.',onHand:19,unit:'ea',par:25,cost:140,member:320,guest:360,sold:14},
+  {sku:'VR-CR25',name:'Electric Herb Crusher',cat:'Accessory',pot:'—',desc:'One-button, even grind, USB-charged. The lazy luxury.',onHand:12,unit:'ea',par:15,cost:220,member:480,guest:540,sold:9},
+  {sku:'VR-RT26',name:'Walnut Rolling Tray',cat:'Accessory',pot:'—',desc:'A handsome surface for the ritual. Magnetic lid.',onHand:33,unit:'ea',par:30,cost:70,member:180,guest:210,sold:18},
+  {sku:'VR-SJ27',name:'Glass Storage Jar',cat:'Accessory',pot:'—',desc:'UV-tinted, airtight, keeps the cure honest.',onHand:8,unit:'ea',par:30,cost:45,member:130,guest:160,sold:27},
+  {sku:'VR-GT28',name:'Glass Filter Tips · 6pk',cat:'Accessory',pot:'—',desc:'Reusable, smooth-draw, washable. Better than card.',onHand:120,unit:'ea',par:80,cost:30,member:70,guest:90,sold:60},
+  {sku:'VR-HW29',name:'Hemp Wick · 5m',cat:'Accessory',pot:'—',desc:'Beeswax-coated, slow flame, no butane taste.',onHand:95,unit:'ea',par:60,cost:15,member:40,guest:55,sold:38},
+  {sku:'VR-RP30',name:'Hemp Papers · King',cat:'Accessory',pot:'—',desc:'Unbleached, slow-burn, made for the house pre-roll.',onHand:410,unit:'ea',par:200,cost:8,member:25,guest:35,sold:280},
+  {sku:'VR-SP31',name:'Slim Papers · 1¼',cat:'Accessory',pot:'—',desc:'Ultra-thin rice papers for the careful roller.',onHand:260,unit:'ea',par:150,cost:7,member:22,guest:30,sold:150},
+  {sku:'VR-PB32',name:'Pollen Press',cat:'Accessory',pot:'—',desc:'Compress your kief into a tidy disc. A small obsession.',onHand:24,unit:'ea',par:20,cost:90,member:200,guest:240,sold:11},
+];
+
+/* ---------- LEAF SVG ---------- */
+function leaf(color, accent){
+  return `<svg viewBox="0 0 120 120" fill="none">
+    <g stroke="${color}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M60 104V58"/>
+      <path d="M60 58c0-14-2-30-14-40 0 0-1 20 6 30M60 58c-12-2-26 0-36-10 0 0 14 14 26 14M60 58c-9 4-19 12-22 26 0 0 12-9 18-18"/>
+      <path d="M60 58c0-14 2-30 14-40 0 0 1 20-6 30M60 58c12-2 26 0 36-10 0 0-14 14-26 14M60 58c9 4 19 12 22 26 0 0-12-9-18-18"/>
+    </g>
+    <circle cx="60" cy="34" r="6" stroke="${accent}" stroke-width="1.6"/>
+    <path d="M60 40v8" stroke="${accent}" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>`;
+}
+const catColor={Sativa:['#5FD39B','#E58CA3'],Indica:['#E58CA3','#5FD39B'],Hybrid:['#D8B25E','#5FD39B'],'Pre-Roll':['#B7D27E','#E58CA3'],Concentrate:['#E8A14B','#E58CA3'],Edible:['#ECA98C','#D8B25E'],CBD:['#7FB2E8','#5FD39B'],Seeds:['#C0A8E8','#D8B25E'],Accessory:['#B6C0B5','#D8B25E']};
+
+/* ---------- STOREFRONT GRID ---------- */
+function renderGarden(filter='all'){
+  const grid=document.getElementById('gardenGrid');
+  const items=products.filter(p=>p.cat!=='Accessory').filter(p=>filter==='all'||p.cat===filter);
+  grid.innerHTML=items.map(p=>{
+    const c=catColor[p.cat]||['#5FD39B','#E58CA3'];
+    const unit=p.unit==='g'?'/ 3.5g':'/ each';
+    const disp=p.unit==='g'?p.member*3.5:p.member;
+    return `<article class="card">
+      <div class="specimen" style="background:radial-gradient(80% 90% at 50% 18%,${hexA(c[0],.16)},transparent 70%),linear-gradient(170deg,#16211A,#0E150F)">${leaf(c[0],c[1])}</div>
+      <div class="card-body">
+        <span class="lineage">${p.cat}</span>
+        <h3 class="pname">${p.name}</h3>
+        <p class="desc">${p.desc}</p>
+        ${p.pot!=='—'?`<span class="potency">${p.pot}</span>`:''}
+        <div class="price-row">
+          <span class="price">R${disp.toFixed(0)} <small>${unit}</small></span>
+          <span class="reserve"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2Z"/></svg>Reserve</span>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+}
+function hexA(hex,a){const n=parseInt(hex.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`}
+
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b)return;
+  document.querySelectorAll('#filters .chip').forEach(c=>c.classList.remove('on'));
+  b.classList.add('on'); renderGarden(b.dataset.f);
+});
+
+/* ---------- KPIs + INVENTORY ---------- */
+function statusOf(p){const r=p.onHand/p.par; if(r<.6)return['re','Reorder'];if(r<1)return['low','Low'];return['ok','In stock']}
+const blended=p=>p.member*0.78+p.guest*0.22;       // 78% members / 22% guests
+const revOf=p=>Math.round(p.sold*blended(p));
+function renderOffice(){
+  const stockVal=products.reduce((s,p)=>s+p.onHand*p.cost,0);
+  const low=products.filter(p=>p.onHand<p.par).length;
+  const revenue=products.reduce((s,p)=>s+revOf(p),0);
+  const units=products.reduce((s,p)=>s+p.sold,0);
+  const kpis=[
+    {label:'Revenue · 30d',val:'R'+(revenue/1000).toFixed(0)+'k',cls:'jade',sub:'+18% vs prior 30d'},
+    {label:'Units sold · 30d',val:units.toLocaleString(),cls:'',sub:'grams + items'},
+    {label:'Live SKUs',val:products.length,cls:'',sub:'across 9 categories'},
+    {label:'Stock on hand',val:'R'+(stockVal/1000).toFixed(1)+'k',cls:'gold',sub:'at landed cost'},
+    {label:'Stock alerts',val:low,cls:'amber',sub:'below par level'},
+    {label:'Active members',val:412,cls:'',sub:'+9 this week'},
+  ];
+  document.getElementById('kpis').innerHTML=kpis.map(k=>`<div class="kpi"><div class="label">${k.label}</div><div class="val ${k.cls}">${k.val}</div><div class="sub">${k.sub}</div></div>`).join('');
+
+  document.getElementById('invBody').innerHTML=products.map(p=>{
+    const [cls,txt]=statusOf(p);
+    const pct=Math.min(100,Math.round(p.onHand/p.par*100));
+    const barC=cls==='ok'?'var(--jade)':cls==='low'?'var(--amber)':'var(--red)';
+    const margin=Math.round((p.member-p.cost)/p.member*100);
+    return `<tr>
+      <td><span class="sku">${p.sku}</span></td>
+      <td><span class="prod">${p.name}</span></td>
+      <td><span class="cat-tag cat-${p.cat}">${p.cat}</span></td>
+      <td class="mono" style="color:var(--bone-dim)">${p.pot}</td>
+      <td><div class="stockbar"><div class="bar"><div class="fill" data-pct="${pct}" style="background:${barC}"></div></div><span class="mono" style="color:var(--bone-dim);white-space:nowrap">${p.onHand}${p.unit==='g'?'g':''}</span></div></td>
+      <td class="r mono gold">R${p.member}</td>
+      <td class="r mono" style="color:var(--bone-dim)">R${p.guest}</td>
+      <td class="r mono" style="color:var(--jade)">${margin}%</td>
+      <td><span class="stat ${cls}">${txt}</span></td>
+    </tr>`;
+  }).join('');
+}
+function animateBars(){document.querySelectorAll('#invBody .fill').forEach((f,i)=>{setTimeout(()=>f.style.width=f.dataset.pct+'%',60*i+80)})}
+
+/* ---------- SALES & USAGE ANALYTICS ---------- */
+const catRevColor={Sativa:'#5FD39B',Indica:'#E58CA3',Hybrid:'#D8B25E','Pre-Roll':'#B7D27E',Concentrate:'#E8A14B',Edible:'#ECA98C',CBD:'#7FB2E8',Seeds:'#C0A8E8',Accessory:'#9DB0A2'};
+function renderAnalytics(){
+  const revenue=products.reduce((s,p)=>s+revOf(p),0);
+  const units=products.reduce((s,p)=>s+p.sold,0);
+
+  // weekly revenue — 8 weeks, gentle upward trend ending at "now"
+  const wAvg=revenue/4.345;
+  const trend=[0.72,0.80,0.77,0.86,0.91,0.98,1.06,1.14];
+  const wk=trend.map(m=>Math.round(wAvg*m));
+  const wkMax=Math.max(...wk);
+  document.getElementById('vbars').innerHTML=wk.map((v,i)=>
+    `<div class="vbar"><span class="amt">R${(v/1000).toFixed(0)}k</span><div class="col" data-h="${Math.round(v/wkMax*100)}"></div><span class="lab">${i===7?'now':'w'+(i+1)}</span></div>`
+  ).join('');
+
+  // top sellers by revenue
+  const top=[...products].map(p=>({name:p.name,cat:p.cat,rev:revOf(p),sold:p.sold,unit:p.unit})).sort((a,b)=>b.rev-a.rev).slice(0,6);
+  const tMax=top[0].rev;
+  document.getElementById('hbars').innerHTML=top.map(p=>
+    `<div class="hbar"><div class="top"><span class="nm">${p.name}<small>${p.sold}${p.unit==='g'?'g':' units'}</small></span><span class="vv">R${(p.rev/1000).toFixed(1)}k</span></div><div class="track"><div class="fillh" data-w="${Math.round(p.rev/tMax*100)}"></div></div></div>`
+  ).join('');
+
+  // category revenue mix
+  const catRev={};
+  products.forEach(p=>catRev[p.cat]=(catRev[p.cat]||0)+revOf(p));
+  const cats=Object.entries(catRev).sort((a,b)=>b[1]-a[1]);
+  document.getElementById('segbar').innerHTML=cats.map(([c,v])=>
+    `<div data-w="${(v/revenue*100).toFixed(1)}" style="width:0;background:${catRevColor[c]}"></div>`
+  ).join('');
+  document.getElementById('seglegend').innerHTML=cats.map(([c,v])=>
+    `<span class="lg"><span class="dot" style="background:${catRevColor[c]}"></span>${c}<span class="pc">${(v/revenue*100).toFixed(0)}%</span></span>`
+  ).join('');
+
+  // member vs guest split
+  document.getElementById('split').innerHTML=
+    `<div class="sp" data-w="78" style="width:0;background:var(--jade)">78%<small>Members</small></div>`+
+    `<div class="sp" data-w="22" style="width:0;background:var(--gold)">22%<small>Guests</small></div>`;
+
+  // mini stats
+  const orders=Math.round(units*0.42);             // ~2.4 items / order
+  const aov=Math.round(revenue/orders);
+  const sellThru=Math.round(units/(units+products.reduce((s,p)=>s+p.onHand,0))*100);
+  const reorders=products.filter(p=>p.onHand/p.par<0.6).length;
+  document.getElementById('ministats').innerHTML=
+    `<div class="mstat"><div class="l">Avg order value</div><div class="v gold">R${aov}</div></div>`+
+    `<div class="mstat"><div class="l">Sell-through · 30d</div><div class="v jade" style="color:var(--jade)">${sellThru}%</div></div>`+
+    `<div class="mstat"><div class="l">Reorders due now</div><div class="v" style="color:var(--amber)">${reorders}</div></div>`;
+}
+function animateCharts(){
+  document.querySelectorAll('#vbars .col').forEach((c,i)=>setTimeout(()=>c.style.height=c.dataset.h+'%',70*i+120));
+  document.querySelectorAll('#hbars .fillh').forEach((f,i)=>setTimeout(()=>f.style.width=f.dataset.w+'%',90*i+200));
+  document.querySelectorAll('#segbar div, #split .sp').forEach(d=>setTimeout(()=>d.style.width=d.dataset.w+'%',260));
+}
+
+/* ---------- BUSINESS PLAN ---------- */
+function rands(n){return 'R'+n.toLocaleString('en-ZA')}
+function finRows(id,rows,total,color){
+  const max=Math.max(...rows.map(r=>r.v));
+  document.getElementById(id).innerHTML=rows.map(r=>
+    `<div class="finrow"><div class="fl">${r.l}${r.s?`<small>${r.s}</small>`:''}</div><div class="fbar"><div class="ff" data-w="${Math.round(r.v/max*100)}" style="background:${color}"></div></div><div class="fa" style="color:${color}">${(r.v/1000).toFixed(0)}k</div></div>`
+  ).join('');
+}
+function renderPlan(){
+  document.getElementById('bpSnap').innerHTML=[
+    {l:'Start-up capital',v:'R500k',c:'gold',s:'to open the doors'},
+    {l:'Fixed cost / month',v:'R103k',c:'amber',s:'rent, people, supply'},
+    {l:'Break-even',v:'Mo. 4',c:'jade',s:'≈124 members'},
+    {l:'Year-1 target',v:'520',c:'',s:'members'},
+  ].map(k=>`<div class="kpi"><div class="label">${k.l}</div><div class="val ${k.c}">${k.v}</div><div class="sub">${k.s}</div></div>`).join('');
+
+  finRows('startup',[
+    {l:'Lounge fit-out',s:'Mossel Bay rooms',v:180000},
+    {l:'Opening inventory',s:'flower, concentrate, CBD',v:120000},
+    {l:'Working-capital buffer',v:60000},
+    {l:'Legal & club structuring',s:'attorney',v:45000},
+    {l:'Tech & WhatsApp setup',v:40000},
+    {l:'Brand, logo & signage',v:35000},
+    {l:'Licences & POPIA',v:20000},
+  ],500000,'var(--gold)');
+
+  finRows('fixed',[
+    {l:'Salaries',s:'Anke + 1',v:38000},
+    {l:'Cultivation / supply',v:22000},
+    {l:'Rent',v:18000},
+    {l:'Security & utilities',v:13000},
+    {l:'Marketing',s:'member referral',v:8000},
+    {l:'Insurance & misc',v:6000},
+    {l:'Software & fees',v:4000},
+  ],103000,'var(--rose)');
+
+  // member ramp & break-even
+  const members=[40,75,120,165,210,260,310,355,395,435,475,520];
+  const FIXED=103000, PRICE=1250, VAR=418;
+  const rev=members.map(m=>m*PRICE), cost=members.map(m=>FIXED+m*VAR);
+  buildBreakeven(rev,cost);
+
+  // growth bars
+  const gMax=Math.max(...members);
+  document.getElementById('growthBars').innerHTML=members.map((m,i)=>
+    `<div class="vbar"><span class="amt">${m}</span><div class="col" data-h="${Math.round(m/gMax*100)}" style="${m>=124?'':'background:linear-gradient(180deg,var(--sage),#3a4a40)'}"></div><span class="lab">M${i+1}</span></div>`
+  ).join('');
+}
+function buildBreakeven(rev,cost){
+  const W=520,H=240,pad=44, n=rev.length;
+  const max=Math.max(...rev,...cost);
+  const x=i=>pad+i*(W-pad-12)/(n-1);
+  const y=v=>H-28-(v/max)*(H-28-14);
+  const path=arr=>arr.map((v,i)=>`${i?'L':'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
+  // grid + axis labels
+  let grid='';
+  for(let g=0;g<=3;g++){const gv=max*g/3, gy=y(gv);grid+=`<line x1="${pad}" y1="${gy}" x2="${W-12}" y2="${gy}" stroke="rgba(236,230,216,.07)"/><text x="${pad-6}" y="${gy+3}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#84988b">R${Math.round(gv/1000)}k</text>`;}
+  let xl='';[0,3,5,7,11].forEach(i=>{xl+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#84988b">M${i+1}</text>`;});
+  // crossover marker (~ index 3.0–3.2, members 124 between M3 and M4)
+  const bx=x(3.05), by=y(cost[3]*0.99);
+  const svg=`<svg class="chart-svg" viewBox="0 0 ${W} ${H}">
+    ${grid}${xl}
+    <path d="${path(cost)}" fill="none" stroke="var(--amber)" stroke-width="2"/>
+    <path d="${path(rev)}" fill="none" stroke="var(--jade)" stroke-width="2.4"/>
+    <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="5" fill="var(--rose)" stroke="#0C120E" stroke-width="2"/>
+    <text x="${(bx+8).toFixed(1)}" y="${(by-8).toFixed(1)}" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#E58CA3">break-even</text>
+  </svg>`;
+  document.getElementById('bechart').innerHTML=svg;
+}
+function animatePlan(){
+  document.querySelectorAll('#startup .ff, #fixed .ff').forEach((f,i)=>setTimeout(()=>f.style.width=f.dataset.w+'%',60*i+100));
+  document.querySelectorAll('#growthBars .col').forEach((c,i)=>setTimeout(()=>c.style.height=c.dataset.h+'%',55*i+140));
+}
+
+/* ---------- SCENE SWITCHING ---------- */
+let officeDone=false, planDone=false;
+function go(scene){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.scene===scene));
+  document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.dataset.scene===scene));
+  window.scrollTo({top:0,behavior:'auto'});
+  if(scene==='whatsapp')playChat();
+  if(scene==='office'&&!officeDone){officeDone=true;setTimeout(()=>{animateBars();animateCharts();},120)}
+  if(scene==='plan'&&!planDone){planDone=true;setTimeout(animatePlan,120)}
+}
+document.getElementById('scenes').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)go(b.dataset.scene)});
+
+/* ---------- WHATSAPP CHAT ENGINE ---------- */
+const body=document.getElementById('waBody'), qrBox=document.getElementById('waQR');
+let chatTimers=[];
+function clearChat(){chatTimers.forEach(clearTimeout);chatTimers=[];body.innerHTML='';qrBox.innerHTML='';document.querySelectorAll('.ann').forEach(a=>a.classList.remove('lit'))}
+function t(ms,fn){chatTimers.push(setTimeout(fn,ms))}
+function lit(i){document.querySelectorAll('.ann').forEach(a=>a.classList.remove('lit'));const el=document.querySelector(`.ann[data-ann="${i}"]`);if(el)el.classList.add('lit')}
+function typing(){const d=document.createElement('div');d.className='typing';d.innerHTML='<span></span><span></span><span></span>';body.appendChild(d);body.scrollTop=body.scrollHeight;return d}
+function msg(side,html,time){const d=document.createElement('div');d.className='bubble '+(side==='in'?'b-in':'b-out');d.innerHTML=html+`<span class="tm">${time}${side==='out'?' <span class="tick">✓✓</span>':''}</span>`;body.appendChild(d);body.scrollTop=body.scrollHeight}
+function quick(opts){qrBox.innerHTML='<div class="qr">'+opts.map(o=>`<button>${o}</button>`).join('')+'</div>';body.scrollTop=body.scrollHeight}
+function clearQuick(){qrBox.innerHTML=''}
+
+function playChat(){
+  clearChat();
+  const script=[
+    {at:300,fn:()=>{msg('in','Hi Anke 🌿 Is the Rooibos Kush back in?','18:42')}},
+    {at:1100,fn:()=>{lit(0);const d=typing();t(1300,()=>{d.remove();msg('out','Hi Lerato 💚 Fresh batch, cured Tuesday. Members’ rate <b>R60/g</b> — how many grams?','18:42')})}},
+    {at:3000,fn:()=>{lit(1);quick(['3.5g','7g','Tell me more'])}},
+    {at:4400,fn:()=>{clearQuick();msg('in','7g please','18:43')}},
+    {at:5200,fn:()=>{lit(2);const d=typing();t(1300,()=>{d.remove();msg('out','Done — 7g held under <b>#VR-0412</b>. Stock updated. Collect from the lounge at the Point, or discreet Garden Route courier?','18:43')})}},
+    {at:7000,fn:()=>{lit(3);quick(['Lounge','Courier'])}},
+    {at:8400,fn:()=>{clearQuick();msg('in','Courier 🙏','18:44')}},
+    {at:9200,fn:()=>{const d=typing();t(1300,()=>{d.remove();msg('out','<b>R420</b> + R45 courier to Hartenbos. PayShap, Yoco, SnapScan or cash on delivery?','18:44')})}},
+    {at:11000,fn:()=>{quick(['PayShap','Yoco link','Cash on delivery'])}},
+    {at:12400,fn:()=>{clearQuick();msg('in','PayShap ✅','18:45')}},
+    {at:13300,fn:()=>{lit(4);const d=typing();t(1500,()=>{d.remove();msg('out','Paid &amp; reserved 🌹 Tracking lands at dispatch. PS — your Rose CBD oil is due a refill. Add one at member rate?','18:45')})}},
+    {at:15400,fn:()=>{quick(['Yes, add it','Next time'])}},
+  ];
+  script.forEach(s=>t(s.at,s.fn));
+}
+
+/* ---------- INIT ---------- */
+renderGarden();
+renderOffice();
+renderAnalytics();
+renderPlan();
+</script>
+</body>
+</html>
